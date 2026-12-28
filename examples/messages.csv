@@ -1,0 +1,21 @@
+room_id,room_name,message_id,timestamp,sender,text,event,location,lat,lon,exercise
+field,Field reports,101,2026-12-10T14:58:00.000Z,Field desk,Bridge closed after the river rose overnight. Please confirm the alternate route before the next delivery.,River crossing,Glenwood Springs,39.55,-107.32,False
+field,Field reports,100,2026-12-10T14:52:00.000Z,Field desk,Evacuation request for residents near the north creek. Water has reached the first floor.,North creek,Fort Collins,40.59,-105.08,False
+field,Field reports,99,2026-12-10T14:45:00.000Z,Field desk,Power outage near the west clinic. The backup generator is running.,Mesa utilities,Grand Junction,39.06,-108.55,False
+field,Field reports,98,2026-12-10T14:31:00.000Z,Field desk,Shelter capacity is down to 12 open beds. A second site can open this evening.,East shelter,Limon,39.26,-103.69,False
+field,Field reports,97,2026-12-10T14:14:00.000Z,Field desk,Road inspection has started along the south approach. The crew will send an update.,South access,Cañon City,38.44,-105.24,False
+field,Field reports,96,2026-12-10T13:39:00.000Z,Field desk,Road inspection complete on the county line. Both lanes are open.,Plains access,Sterling,40.62,-103.21,False
+field,Field reports,95,2026-12-10T14:59:00.000Z,Field desk,EXERCISE ONLY. Medical support requested at the training site. No response required.,Exercise inject,Denver,39.74,-104.99,True
+logistics,Logistics,91,2026-12-10T14:56:00.000Z,Supply desk,Medical support needed at the south shelter. The regular team is delayed by the road closure.,South shelter,Pueblo,38.25,-104.61,False
+logistics,Logistics,90,2026-12-10T14:50:00.000Z,Supply desk,Water delivery for the east shelter leaves the warehouse in 20 minutes.,Supply run,Denver,39.74,-104.99,False
+logistics,Logistics,89,2026-12-10T14:41:00.000Z,Supply desk,Two buses are available for residents near the north creek. Awaiting a pickup location.,North creek,,,,False
+logistics,Logistics,88,2026-12-10T14:27:00.000Z,Supply desk,The east shelter has enough blankets for tonight. Water delivery still pending.,East shelter,,,,False
+logistics,Logistics,87,2026-12-10T14:02:00.000Z,Supply desk,The south clinic confirmed receipt of the supply shipment.,Valley clinic,Alamosa,37.47,-105.87,False
+logistics,Logistics,86,2026-12-10T12:45:00.000Z,Supply desk,Shift log posted. All vehicle keys are with the incoming team.,Shift handoff,,,,False
+desk,Coordination,52,2026-12-10T14:55:00.000Z,Duty coordinator,The next delivery is on hold pending confirmation of the alternate route.,River crossing,,,,False
+desk,Coordination,51,2026-12-10T14:48:00.000Z,Duty coordinator,A second team is available for the south shelter. Please confirm the arrival time.,South shelter,Colorado Springs,38.83,-104.82,False
+desk,Coordination,50,2026-12-10T14:37:00.000Z,Duty coordinator,Flash flood report received from the valley. Checking whether the trail is still open.,West valley,Salida,38.53,-106,False
+desk,Coordination,49,2026-12-10T14:23:00.000Z,Duty coordinator,The backup generator has enough fuel for six hours. Next update at the shift change.,Mesa utilities,Durango,37.28,-107.88,False
+desk,Coordination,48,2026-12-10T13:55:00.000Z,Duty coordinator,Please confirm the arrival time for the east shelter supplies.,Supply run,,,,False
+desk,Coordination,47,2026-12-10T11:34:00.000Z,Duty coordinator,The day shift will take over the supply desk after the morning briefing.,Shift handoff,,,,False
+desk,Coordination,46,2026-12-10T14:35:00.000Z,Duty coordinator,EXERCISE ONLY. Simulate an evacuation request and record the acknowledgment.,Exercise inject,,,,True

@@ -1,0 +1,1286 @@
+* {
+  box-sizing: border-box;
+}
+
+/*
+ * Shared theme. Change tokens here and in body.dark. app.js uses these priority
+ * variables for badges and pin colors. Keep accessible contrast across both
+ * themes.
+ */
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --base: #f2f5f4;
+  --ink: #172e2d;
+  --muted: #526966;
+  --fine: #657976;
+  --rule: #d9e2df;
+  --weak: #edf3f0;
+  --soft: #e3f2e9;
+  --brand: #126446;
+  --bar: #153b34;
+  --focus: #198668;
+  --sea: #e0edea;
+  --earth: #f7f8f2;
+  --border: #b4c9bf;
+  --label: #83938b;
+  --red: #b3362b;
+  --rust: #9e5b12;
+  --blue: #345eb2;
+  --gray: #536866;
+  --mint: #c7f2dc;
+  font:
+    16px/1.42 'Segoe UI',
+    Inter,
+    system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--ink);
+}
+
+/*
+ * Use matching token names to avoid per-component overrides. The inline SVG map
+ * automatically follows palette changes.
+ */
+body.dark {
+  color-scheme: dark;
+  --paper: #1a2a28;
+  --base: #111f1e;
+  --ink: #edf5f2;
+  --muted: #b0c4c0;
+  --fine: #acc0bb;
+  --rule: #334845;
+  --weak: #233933;
+  --soft: #284939;
+  --brand: #8ae4b4;
+  --bar: #0a2622;
+  --sea: #192e30;
+  --earth: #2c403c;
+  --border: #596d67;
+  --label: #8fa49e;
+  --red: #ff9085;
+  --rust: #edbd67;
+  --blue: #8eb6ff;
+  --gray: #aac1bc;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/*
+ * Shared control sizing and keyboard focus. Preserve visible focus for all
+ * controls including the pannable map.
+ */
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+a {
+  cursor: pointer;
+}
+button,
+a,
+select,
+input,
+textarea {
+  outline-offset: 3px;
+}
+button:focus-visible,
+select:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+#map:focus-visible {
+  outline: 3px solid var(--focus);
+}
+button,
+select,
+input,
+textarea {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+}
+button,
+select {
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.3;
+  min-height: 34px;
+  padding: 8px 11px;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+button:hover,
+select:hover {
+  background: var(--weak);
+  color: var(--brand);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button svg,
+.search svg,
+.loc svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  flex: none;
+}
+select {
+  min-width: 0;
+  appearance: none;
+  padding-right: 30px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--fine) 50%),
+    linear-gradient(135deg, var(--fine) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) center,
+    calc(100% - 11px) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+select:hover {
+  background-color: var(--weak);
+}
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+  cursor: pointer;
+  margin: 0;
+}
+a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/*
+ * Shared flex alignment for horizontal action groups. Smaller breakpoints wrap
+ * controls to keep labels and actions legible.
+ */
+header,
+.brand,
+.intro,
+.mode,
+.toggle,
+.tools,
+.title,
+.dialoghead,
+.legend,
+.itemmeta,
+.itemfoot,
+.rowtools,
+.line,
+.caption,
+.flex,
+#filters,
+#queuehead,
+#more,
+.control,
+.summaryline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  background: var(--bar);
+  color: white;
+  padding: 13px max(3vw, calc((100% - 1550px) / 2));
+  gap: 8px;
+}
+.brand {
+  font-size: 1.17rem;
+  font-weight: 720;
+  letter-spacing: -0.5px;
+  margin-right: 7px;
+}
+.brand svg {
+  color: #a9dfbc;
+}
+#source {
+  font-size: 0.79rem;
+  color: #c6e4d7;
+  border-left: 1px solid #53736b;
+  padding-left: 14px;
+  font-weight: 550;
+}
+.grow {
+  flex: 1;
+}
+header button,
+header a {
+  color: #f1faf7;
+  font-weight: 530;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+}
+header a:hover,
+header button:hover {
+  color: #d1f8df;
+  background: #2e544d;
+  border-radius: 6px;
+  text-decoration: none;
+}
+header .white {
+  background: #ebf5ef;
+  color: #193d32;
+  padding: 9px 15px;
+  margin-left: 5px;
+  font-weight: 650;
+}
+header .white:hover {
+  background: #ceeed8;
+  color: #16382d;
+}
+
+/*
+ * The bounded outer width keeps long messages readable. The intro aligns the
+ * source status with the ranking mode.
+ */
+main {
+  width: 94%;
+  max-width: 1550px;
+  margin: auto;
+}
+.intro {
+  justify-content: space-between;
+  gap: 20px;
+  margin: 24px 0 21px;
+}
+h1 {
+  font-size: 1.83rem;
+  font-weight: 700;
+  letter-spacing: -1.1px;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+h2 {
+  font-size: 1.02rem;
+  letter-spacing: -0.35px;
+  font-weight: 680;
+}
+.meta,
+.caption,
+.help,
+.line,
+.itemmeta,
+.legend,
+footer {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.mode {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.toggle {
+  background: var(--paper);
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  gap: 3px;
+}
+.toggle button {
+  border: none;
+  color: var(--muted);
+  padding: 8px 16px;
+}
+.toggle button[aria-pressed='true'],
+button.primary {
+  color: var(--paper);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+/*
+ * Desktop columns. Reverse swaps the pane widths and visual order without
+ * recreating message rows.
+ */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.workspace.reverse {
+  grid-template-columns: minmax(340px, 1fr) minmax(0, 1.85fr);
+}
+.reverse #support {
+  order: -1;
+}
+.pane {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+  box-shadow: 0 2px 3px #0c342805;
+}
+#support {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 18px;
+}
+
+/*
+ * Active styling reads aria-pressed. Filters have different count scopes
+ * documented in the controller's render function.
+ */
+.tabs {
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--rule);
+  overflow: auto;
+}
+.tabs button {
+  padding: 17px 0 15px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+  color: var(--muted);
+  gap: 7px;
+}
+.tabs button:hover {
+  background: transparent;
+  color: var(--brand);
+}
+.tabs button[aria-pressed='true'] {
+  border-color: var(--brand);
+  font-weight: 700;
+  color: var(--brand);
+}
+.tabs span,
+.capsule {
+  font-size: 0.78rem;
+  font-weight: 650;
+  background: var(--weak);
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.tabs button[aria-pressed='true'] span {
+  background: var(--soft);
+}
+.tools {
+  padding: 16px 18px 10px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  flex: 1 1 220px;
+  gap: 9px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  min-width: 100px;
+  padding: 0 11px;
+  color: var(--muted);
+}
+.search:focus-within {
+  box-shadow: 0 0 0 2px var(--focus);
+}
+.search input {
+  border: 0;
+  font-size: 0.89rem;
+  min-width: 0;
+  width: 100%;
+  height: 37px;
+  padding: 0;
+  outline: none;
+  color: var(--ink);
+  background: none;
+}
+.search input::placeholder {
+  color: var(--fine);
+}
+#room {
+  max-width: 27%;
+}
+.tools select {
+  height: 39px;
+  font-weight: 500;
+}
+#filters {
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 0 18px 14px;
+}
+#filters button,
+#filters select {
+  min-height: 31px;
+  font-size: 0.82rem;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+#filters select {
+  border-color: transparent;
+  color: var(--muted);
+  padding-left: 5px;
+}
+#filters button[aria-pressed='true'],
+button.selected {
+  background: var(--soft);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.textbtn,
+.ico,
+.linklike,
+.xplain {
+  color: var(--brand);
+  background: transparent;
+  border: 0;
+  min-height: 0;
+  padding: 5px;
+}
+.ico {
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+  padding: 6px;
+  flex: none;
+}
+.ico.on {
+  color: var(--rust);
+}
+.ico.on svg {
+  fill: currentColor;
+}
+.textbtn {
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+/*
+ * Selection controls replace summary and expand buttons when the selection is
+ * nonempty. Retain wrapping for narrow widths.
+ */
+#queuehead {
+  padding: 9px 19px;
+  min-height: 45px;
+  background: var(--weak);
+  border-block: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.84rem;
+  flex-wrap: wrap;
+}
+#queuehead label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+  font-weight: 600;
+}
+#queuehead button {
+  font-size: 0.83rem;
+  min-height: 26px;
+  padding: 3px 7px;
+}
+
+/*
+ * Confine list scrolling to the queue. The JavaScript batch size separately
+ * controls the number of rendered rows.
+ */
+#rows {
+  max-height: clamp(510px, 81vh, 1050px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.item {
+  padding: 14px 18px 12px;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.item:last-child {
+  border: 0;
+}
+.item:hover {
+  background: color-mix(in srgb, var(--weak) 44%, transparent);
+}
+.item.checked {
+  background: var(--soft);
+}
+.item > input {
+  margin: 6px 0 0 1px;
+  flex: none;
+}
+.itembody {
+  min-width: 0;
+  width: 100%;
+}
+.itemmeta {
+  gap: 8px;
+  flex-wrap: wrap;
+  line-height: 1.35;
+}
+.itemmeta .room {
+  font-weight: 650;
+  color: var(--ink);
+}
+.itemmeta time {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+.itemmeta .event {
+  max-width: 45%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.itemmeta .event:before {
+  content: '/';
+  margin-right: 8px;
+  color: var(--fine);
+}
+
+/*
+ * The badge receives a controlled --tone from tone(). Pair text and color so users
+ * can distinguish priorities without color alone.
+ */
+.priority {
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: var(--tone);
+  padding: 3px 8px;
+  line-height: 1.35;
+  background: color-mix(in srgb, var(--tone) 10%, var(--paper));
+  border-radius: 5px;
+}
+.dot {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+  flex: none;
+}
+.item .message {
+  margin: 7px 0 8px;
+  line-height: 1.44;
+  white-space: pre-wrap;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.unread .message {
+  font-weight: 620;
+}
+.itemfoot {
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.reason,
+.loc {
+  color: var(--muted);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.loc svg {
+  width: 14px;
+  height: 14px;
+}
+.reason {
+  color: var(--tone);
+  font-weight: 600;
+}
+.rowtools {
+  gap: 3px;
+  margin-left: auto;
+}
+.rowtools button {
+  font-size: 0.82rem;
+  min-height: 29px;
+  height: 29px;
+  padding: 5px 7px;
+}
+.rowtools .ico {
+  width: 30px;
+}
+.rowtools .ico svg {
+  width: 16px;
+  height: 16px;
+}
+.rowtools .primaryquiet {
+  color: var(--brand);
+  border: 1px solid var(--rule);
+}
+#more {
+  justify-content: center;
+  gap: 15px;
+  padding: 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+}
+#more:empty {
+  display: none;
+}
+.title {
+  padding: 12px 16px 12px 19px;
+  border-bottom: 1px solid var(--rule);
+  min-height: 55px;
+}
+.title h2 {
+  flex: 1;
+}
+.title .meta {
+  font-size: 0.82rem;
+}
+
+/*
+ * Only the map captures touch drags. Keep normal scrolling available elsewhere.
+ * The outer SVG maintains the projection aspect ratio.
+ */
+#map {
+  position: relative;
+  overflow: hidden;
+  background: var(--sea);
+  touch-action: none;
+}
+#land {
+  width: 100%;
+  display: block;
+  cursor: grab;
+}
+#land:active {
+  cursor: grabbing;
+}
+#land .pin {
+  cursor: pointer;
+}
+#land .pin:hover circle {
+  stroke: var(--ink);
+}
+#land text {
+  pointer-events: none;
+  user-select: none;
+}
+.zoom {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px #0e232215;
+}
+.zoom button {
+  border: 0;
+  border-radius: 0;
+  min-height: 30px;
+  min-width: 32px;
+  font-size: 1.1rem;
+  padding: 3px 7px;
+}
+.zoom button + button {
+  border-top: 1px solid var(--rule);
+}
+.zoom button:last-child {
+  font-size: 0.8rem;
+}
+.legend {
+  gap: 13px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.81rem;
+  flex-wrap: wrap;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.caption {
+  padding: 12px 18px 6px;
+  font-size: 0.81rem;
+  justify-content: space-between;
+  font-weight: 630;
+}
+
+/*
+ * These compact support lists scroll independently. Panel expansion removes the
+ * height limits. Full messages remain accessible from each row.
+ */
+#nearby,
+#stars,
+#terms {
+  overflow: auto;
+  max-height: 190px;
+  padding: 0 16px 7px;
+}
+#terms {
+  max-height: 260px;
+  padding: 6px 16px;
+}
+.smallrow {
+  display: block;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  width: 100%;
+  padding: 9px 3px 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.smallrow:last-child {
+  border: 0;
+}
+.smallrow .line {
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 3px;
+}
+.smallrow .snippet {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 480;
+}
+.term {
+  display: flex;
+  justify-content: flex-start;
+  gap: 11px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.term span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.81rem;
+  font-weight: 500;
+}
+.term[aria-pressed='true'] {
+  background: var(--soft);
+}
+#method,
+.help {
+  padding: 12px 18px 15px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.empty {
+  font-size: 0.9rem;
+  padding: 22px 6px;
+  color: var(--muted);
+  text-align: center;
+}
+footer {
+  padding: 20px 0 26px;
+  font-size: 0.8rem;
+}
+
+/*
+ * Expanded panes use a fixed overlay. Native dialogs remain above the expanded
+ * content. Restore page scrolling on close.
+ */
+body.large-pane {
+  overflow: hidden;
+}
+.large-pane:before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: #09211b8f;
+  z-index: 5;
+}
+.pane.expanded {
+  position: fixed;
+  top: 4vh;
+  left: 50%;
+  width: min(95vw, 980px);
+  max-height: 92vh;
+  overflow: auto;
+  transform: translateX(-50%);
+  z-index: 6;
+  box-shadow: 0 16px 80px #102f2930;
+}
+.expanded .title {
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.expanded #nearby,
+.expanded #stars,
+.expanded #terms,
+.expanded #rows {
+  max-height: none;
+}
+
+/*
+ * The shared dialog serves imports, checks, layout and detail views. Its sticky
+ * header keeps dismissal available above long records.
+ */
+dialog {
+  border: 1px solid var(--rule);
+  width: min(95vw, 610px);
+  max-height: 90vh;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  box-shadow: 0 18px 80px #071f2533;
+}
+dialog::backdrop {
+  background: #102e2b7a;
+}
+.dialoghead {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  justify-content: space-between;
+  padding: 17px 23px;
+  border-bottom: 1px solid var(--rule);
+  z-index: 3;
+}
+.dialoghead h2 {
+  font-size: 1.18rem;
+}
+#close {
+  font-size: 1.5rem;
+}
+#contents {
+  padding: 21px 23px 25px;
+  overflow-wrap: anywhere;
+}
+#contents h3 {
+  font-size: 1rem;
+  margin: 19px 0 5px;
+}
+#contents h3:first-child {
+  margin-top: 0;
+}
+#contents p {
+  margin: 7px 0;
+  line-height: 1.5;
+}
+#contents .hint {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+#contents .control {
+  border-top: 1px solid var(--rule);
+  margin-top: 16px;
+  padding-top: 17px;
+  flex-wrap: wrap;
+}
+#contents .flex {
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+#contents .record {
+  white-space: pre-wrap;
+  font-size: 1.07rem;
+  margin-bottom: 15px;
+}
+#contents .entry {
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 0;
+}
+#contents input[type='file'] {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  font-size: 0.94rem;
+  margin-top: 10px;
+}
+textarea {
+  padding: 10px 12px;
+  width: 100%;
+  font:
+    0.92rem/1.6 ui-monospace,
+    monospace;
+  min-height: 200px;
+  margin: 10px 0 0;
+}
+.error {
+  color: var(--red);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+#notice {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 13px 20px;
+  box-shadow: 0 5px 30px #1112;
+  border-radius: 10px;
+  max-width: 90%;
+  z-index: 10;
+  font-size: 0.93rem;
+}
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Responsive sequence. Reduce gaps first, stack panels on tablets, then give
+ * search and row actions their own lines on phones.
+ */
+@media (max-width: 1190px) {
+  main {
+    width: 96%;
+  }
+  .workspace {
+    gap: 14px;
+    grid-template-columns: minmax(0, 1.7fr) minmax(330px, 1fr);
+  }
+  .workspace.reverse {
+    grid-template-columns: minmax(330px, 1fr) minmax(0, 1.7fr);
+  }
+  .tabs {
+    gap: 15px;
+  }
+  .item {
+    padding-inline: 14px;
+  }
+  .reason {
+    max-width: 250px;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+  .itemfoot {
+    gap: 6px;
+  }
+  .rowtools {
+    gap: 1px;
+  }
+}
+@media (max-width: 950px) {
+  .workspace,
+  .workspace.reverse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main {
+    width: 94%;
+  }
+  .intro {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  #land {
+    max-height: 390px;
+  }
+  #source {
+    display: none;
+  }
+  .tabs {
+    gap: 18px;
+  }
+  .tools {
+    gap: 8px;
+  }
+  .mode > span {
+    display: none;
+  }
+  header {
+    padding: 12px 3%;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+}
+@media (max-width: 640px) {
+  .brand {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+  .grow {
+    display: none;
+  }
+  header button,
+  header a {
+    font-size: 0.81rem;
+    padding: 7px 8px;
+  }
+  header .white {
+    margin-left: auto;
+    padding: 7px 9px;
+  }
+  main {
+    width: calc(100% - 20px);
+  }
+  .intro {
+    margin: 16px 5px;
+  }
+  .intro h1 {
+    font-size: 1.55rem;
+  }
+  .mode > span {
+    display: block;
+  }
+  .mode {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+  .toggle button {
+    padding: 7px 11px;
+  }
+  .tools {
+    padding: 11px 12px;
+  }
+  .tools label {
+    flex: 1 1 100%;
+  }
+  .tools select,
+  #room {
+    max-width: calc(50% - 4px);
+    flex: 1;
+  }
+  .tabs {
+    padding: 0 12px;
+    gap: 15px;
+  }
+  .tabs button {
+    font-size: 0.84rem;
+    gap: 4px;
+  }
+  .tabs span {
+    padding: 2px 5px;
+  }
+  .tabs {
+    flex-wrap: wrap;
+    gap: 0 15px;
+  }
+  .tabs button {
+    padding: 10px 0 8px;
+  }
+  #filters {
+    padding: 0 12px 10px;
+    gap: 5px;
+  }
+  #filters button {
+    padding: 5px 8px;
+  }
+  #queuehead {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .item {
+    padding: 12px 11px;
+    gap: 8px;
+  }
+  .itemmeta {
+    gap: 6px;
+    font-size: 0.82rem;
+  }
+  .itemmeta .event {
+    order: 5;
+    max-width: none;
+    flex-basis: 100%;
+    white-space: normal;
+  }
+  .itemmeta .event:before {
+    display: none;
+  }
+  .item .message {
+    font-size: 0.96rem;
+  }
+  .rowtools {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 3px;
+    gap: 4px;
+  }
+  .reason {
+    max-width: none;
+  }
+  #contents {
+    padding: 15px;
+  }
+  .dialoghead {
+    padding: 13px 15px;
+  }
+  #rows {
+    max-height: 75vh;
+  }
+  .title {
+    padding: 10px 12px;
+  }
+  .meta {
+    font-size: 0.81rem;
+  }
+}
+
+.summaryline {
+  flex-wrap: wrap;
+  gap: 3px 9px;
+}
+#update {
+  font-size: 0.84rem;
+  padding: 1px 3px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#scope.error {
+  color: var(--red);
+}
+.message[data-detail] {
+  cursor: pointer;
+}
+#filters button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 0.5px var(--brand);
+}
+#queue.expanded #queuehead {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+}
+#queue.expanded #rows {
+  max-height: calc(92vh - 245px);
+}
+@media (max-width: 600px) {
+  header button svg {
+    display: none;
+  }
+  #theme svg {
+    display: block;
+  }
+  header button,
+  header a {
+    padding: 8px 7px;
+  }
+  .tabs button {
+    font-size: 0.82rem;
+  }
+  #queue.expanded #rows {
+    max-height: calc(92vh - 285px);
+  }
+}
+
+/*
+ * Let custom field names fit in the rule editor. Selectors wrap instead of forcing
+ * a wide dialog.
+ */
+#mapping label {
+  display: flex;
+  flex: 1 1 165px;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+#mapping select {
+  font-weight: 500;
+}
+#scope {
+  font-variant-numeric: tabular-nums;
+}
+#queuehead .textbtn {
+  font-weight: 650;
+}
+#queuehead:has(#brief) #brief {
+  border-right: 1px solid var(--rule);
+  padding-right: 13px;
+  border-radius: 0;
+}
+.itemmeta .room,
+.itemfoot .loc,
+.itemmeta .event {
+  overflow-wrap: anywhere;
+}
+/* The planning controls inherit theme colors. Allow long IDs to wrap and
+   keep two columns on phones so the estimates remain readable. */
+.planning {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.planning label {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-weight: 550;
+}
+.planning input {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 5px;
+  color: var(--ink);
+}
+.report {
+  padding: 12px 14px;
+  margin: 12px 0 18px;
+  border-radius: 8px;
+  background: var(--soft);
+  line-height: 1.65;
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+.report strong {
+  color: var(--brand);
+}
+.report.warning {
+  background: color-mix(in srgb, var(--rust) 9%, var(--paper));
+}
+.report.warning strong {
+  color: var(--rust);
+}
+.report:empty {
+  display: none;
+}
+.report summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#scope {
+  overflow-wrap: anywhere;
+}
+#expectedLog {
+  margin-bottom: 9px;
+}
+@media (max-width: 540px) {
+  .planning {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

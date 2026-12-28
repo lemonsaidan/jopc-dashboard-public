@@ -1,0 +1,34 @@
+[
+  {
+    "keyword": "evacuation request",
+    "priority": "P1"
+  },
+  {
+    "keyword": "medical support",
+    "priority": "P1"
+  },
+  {
+    "keyword": "bridge closed",
+    "priority": "P1"
+  },
+  {
+    "keyword": "flash flood",
+    "priority": "P2"
+  },
+  {
+    "keyword": "water delivery",
+    "priority": "P2"
+  },
+  {
+    "keyword": "power outage",
+    "priority": "P2"
+  },
+  {
+    "keyword": "shelter capacity",
+    "priority": "P3"
+  },
+  {
+    "keyword": "road inspection",
+    "priority": "P3"
+  }
+]

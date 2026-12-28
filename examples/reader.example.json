@@ -1,0 +1,19 @@
+{
+  "allowed_host": "example.invalid",
+  "bearer_auth": false,
+  "poll_seconds": 30,
+  "max_requests_per_minute": 30,
+  "timeout_seconds": 8,
+  "rooms": [
+    {
+      "room_id": "field",
+      "room_name": "Field reports",
+      "url": "https://example.invalid/field.json"
+    },
+    {
+      "room_id": "desk",
+      "room_name": "Coordination",
+      "url": "https://example.invalid/desk.json"
+    }
+  ]
+}

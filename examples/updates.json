@@ -1,0 +1,35 @@
+[
+  {
+    "room_id": "logistics",
+    "room_name": "Logistics",
+    "message_id": "92",
+    "timestamp": "2026-12-10T15:01:00.000Z",
+    "sender": "Supply desk",
+    "text": "Alternate route confirmed. The next delivery can depart at 15:15 UTC.",
+    "event": "River crossing",
+    "exercise": false
+  },
+  {
+    "room_id": "desk",
+    "room_name": "Coordination",
+    "message_id": "53",
+    "timestamp": "2026-12-10T15:02:00.000Z",
+    "sender": "Duty coordinator",
+    "text": "North creek pickup confirmed. Both buses are en route to the shelter.",
+    "event": "North creek",
+    "exercise": false
+  },
+  {
+    "room_id": "field",
+    "room_name": "Field reports",
+    "message_id": "102",
+    "timestamp": "2026-12-10T15:03:00.000Z",
+    "sender": "Field desk",
+    "text": "Medical support has arrived at the south shelter. No further assistance requested.",
+    "event": "South shelter",
+    "location": "Pueblo",
+    "lat": 38.25,
+    "lon": -104.61,
+    "exercise": false
+  }
+]

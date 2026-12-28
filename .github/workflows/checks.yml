@@ -1,0 +1,35 @@
+name: Dashboard checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Test only synthetic fixtures. No service credentials are required.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          for file in dist/*.js dist/weather/*.js *.js; do node --check "$file" || exit 1; done
+      - name: Test polling and failure handling
+        run: python -m unittest -v test_reader.py
+      - name: Test the queue and priority rules
+        run: node --test test_review.js
+      - name: Verify completeness and detect a deliberate omission
+        run: python verify_pipeline.py

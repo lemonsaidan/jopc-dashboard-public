@@ -1,0 +1,219 @@
+[
+  {
+    "room_id": "field",
+    "room_name": "Field reports",
+    "messages": [
+      {
+        "message_id": "101",
+        "timestamp": "2026-12-10T14:58:00.000Z",
+        "sender": "Field desk",
+        "text": "Bridge closed after the river rose overnight. Please confirm the alternate route before the next delivery.",
+        "event": "River crossing",
+        "location": "Glenwood Springs",
+        "lat": 39.55,
+        "lon": -107.32,
+        "exercise": false
+      },
+      {
+        "message_id": "100",
+        "timestamp": "2026-12-10T14:52:00.000Z",
+        "sender": "Field desk",
+        "text": "Evacuation request for residents near the north creek. Water has reached the first floor.",
+        "event": "North creek",
+        "location": "Fort Collins",
+        "lat": 40.59,
+        "lon": -105.08,
+        "exercise": false
+      },
+      {
+        "message_id": "99",
+        "timestamp": "2026-12-10T14:45:00.000Z",
+        "sender": "Field desk",
+        "text": "Power outage near the west clinic. The backup generator is running.",
+        "event": "Mesa utilities",
+        "location": "Grand Junction",
+        "lat": 39.06,
+        "lon": -108.55,
+        "exercise": false
+      },
+      {
+        "message_id": "98",
+        "timestamp": "2026-12-10T14:31:00.000Z",
+        "sender": "Field desk",
+        "text": "Shelter capacity is down to 12 open beds. A second site can open this evening.",
+        "event": "East shelter",
+        "location": "Limon",
+        "lat": 39.26,
+        "lon": -103.69,
+        "exercise": false
+      },
+      {
+        "message_id": "97",
+        "timestamp": "2026-12-10T14:14:00.000Z",
+        "sender": "Field desk",
+        "text": "Road inspection has started along the south approach. The crew will send an update.",
+        "event": "South access",
+        "location": "Cañon City",
+        "lat": 38.44,
+        "lon": -105.24,
+        "exercise": false
+      },
+      {
+        "message_id": "96",
+        "timestamp": "2026-12-10T13:39:00.000Z",
+        "sender": "Field desk",
+        "text": "Road inspection complete on the county line. Both lanes are open.",
+        "event": "Plains access",
+        "location": "Sterling",
+        "lat": 40.62,
+        "lon": -103.21,
+        "exercise": false
+      },
+      {
+        "message_id": "95",
+        "timestamp": "2026-12-10T14:59:00.000Z",
+        "sender": "Field desk",
+        "text": "EXERCISE ONLY. Medical support requested at the training site. No response required.",
+        "event": "Exercise inject",
+        "location": "Denver",
+        "lat": 39.74,
+        "lon": -104.99,
+        "exercise": true
+      }
+    ]
+  },
+  {
+    "room_id": "logistics",
+    "room_name": "Logistics",
+    "messages": [
+      {
+        "message_id": "91",
+        "timestamp": "2026-12-10T14:56:00.000Z",
+        "sender": "Supply desk",
+        "text": "Medical support needed at the south shelter. The regular team is delayed by the road closure.",
+        "event": "South shelter",
+        "location": "Pueblo",
+        "lat": 38.25,
+        "lon": -104.61,
+        "exercise": false
+      },
+      {
+        "message_id": "90",
+        "timestamp": "2026-12-10T14:50:00.000Z",
+        "sender": "Supply desk",
+        "text": "Water delivery for the east shelter leaves the warehouse in 20 minutes.",
+        "event": "Supply run",
+        "location": "Denver",
+        "lat": 39.74,
+        "lon": -104.99,
+        "exercise": false
+      },
+      {
+        "message_id": "89",
+        "timestamp": "2026-12-10T14:41:00.000Z",
+        "sender": "Supply desk",
+        "text": "Two buses are available for residents near the north creek. Awaiting a pickup location.",
+        "event": "North creek",
+        "exercise": false
+      },
+      {
+        "message_id": "88",
+        "timestamp": "2026-12-10T14:27:00.000Z",
+        "sender": "Supply desk",
+        "text": "The east shelter has enough blankets for tonight. Water delivery still pending.",
+        "event": "East shelter",
+        "exercise": false
+      },
+      {
+        "message_id": "87",
+        "timestamp": "2026-12-10T14:02:00.000Z",
+        "sender": "Supply desk",
+        "text": "The south clinic confirmed receipt of the supply shipment.",
+        "event": "Valley clinic",
+        "location": "Alamosa",
+        "lat": 37.47,
+        "lon": -105.87,
+        "exercise": false
+      },
+      {
+        "message_id": "86",
+        "timestamp": "2026-12-10T12:45:00.000Z",
+        "sender": "Supply desk",
+        "text": "Shift log posted. All vehicle keys are with the incoming team.",
+        "event": "Shift handoff",
+        "exercise": false
+      }
+    ]
+  },
+  {
+    "room_id": "desk",
+    "room_name": "Coordination",
+    "messages": [
+      {
+        "message_id": "52",
+        "timestamp": "2026-12-10T14:55:00.000Z",
+        "sender": "Duty coordinator",
+        "text": "The next delivery is on hold pending confirmation of the alternate route.",
+        "event": "River crossing",
+        "exercise": false
+      },
+      {
+        "message_id": "51",
+        "timestamp": "2026-12-10T14:48:00.000Z",
+        "sender": "Duty coordinator",
+        "text": "A second team is available for the south shelter. Please confirm the arrival time.",
+        "event": "South shelter",
+        "location": "Colorado Springs",
+        "lat": 38.83,
+        "lon": -104.82,
+        "exercise": false
+      },
+      {
+        "message_id": "50",
+        "timestamp": "2026-12-10T14:37:00.000Z",
+        "sender": "Duty coordinator",
+        "text": "Flash flood report received from the valley. Checking whether the trail is still open.",
+        "event": "West valley",
+        "location": "Salida",
+        "lat": 38.53,
+        "lon": -106,
+        "exercise": false
+      },
+      {
+        "message_id": "49",
+        "timestamp": "2026-12-10T14:23:00.000Z",
+        "sender": "Duty coordinator",
+        "text": "The backup generator has enough fuel for six hours. Next update at the shift change.",
+        "event": "Mesa utilities",
+        "location": "Durango",
+        "lat": 37.28,
+        "lon": -107.88,
+        "exercise": false
+      },
+      {
+        "message_id": "48",
+        "timestamp": "2026-12-10T13:55:00.000Z",
+        "sender": "Duty coordinator",
+        "text": "Please confirm the arrival time for the east shelter supplies.",
+        "event": "Supply run",
+        "exercise": false
+      },
+      {
+        "message_id": "47",
+        "timestamp": "2026-12-10T11:34:00.000Z",
+        "sender": "Duty coordinator",
+        "text": "The day shift will take over the supply desk after the morning briefing.",
+        "event": "Shift handoff",
+        "exercise": false
+      },
+      {
+        "message_id": "46",
+        "timestamp": "2026-12-10T14:35:00.000Z",
+        "sender": "Duty coordinator",
+        "text": "EXERCISE ONLY. Simulate an evacuation request and record the acknowledgment.",
+        "event": "Exercise inject",
+        "exercise": true
+      }
+    ]
+  }
+]
