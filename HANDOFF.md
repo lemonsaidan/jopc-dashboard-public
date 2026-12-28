@@ -1,5 +1,7 @@
 # JOPC dashboard developer handoff
 
+See [the optional profile guide](CHAT_INTEGRATION.md) for paged JSON responses and one-time checks. Complete snapshots remain the default.
+
 ## What the team can demonstrate
 
 The demo combines rooms, explains rule matches and compares an independent test list to the whole workspace. A local Python reader demonstrates paced polling of a generic complete-snapshot contract. The public help references developer documentation, but the project has no approved ChatSurfer interface specification, room authorization or verified quota. A live decision depends on testing the authorized interface.
@@ -77,6 +79,6 @@ The adapter expects one complete array of messages per URL or a room object with
 
 - A timeout or malformed room discards the whole staged sweep. The previous good cache stays visible and stale. A single unavailable room can delay all rooms. The status also goes stale after two target intervals without success.
 - HTTP 429 or 503 triggers a shared delay. A valid Retry-After sets a minimum. Otherwise the reader waits one period, then increases the delay on repeated failures. HTTP 401 or 403 stops polling until an authorized restart. Do not share any real credentials with the demo.
-- The reader rejects recognized pagination signals, partial responses, declared total mismatches and bodies above 8 MiB per room. It cannot infer missing records from a silently capped 200 response. It does not implement ChatSurfer-specific sign-on, pagination or replay.
+- The reader rejects recognized pagination signals, partial responses, declared total mismatches and bodies above 8 MiB per response. It cannot infer missing records from a silently capped 200 response. It does not implement ChatSurfer-specific sign-on, pagination or replay.
 - Cache, counters and rate history reset with the process. Observe any existing cooldown before restarting. The tab retains merged records until replacement or reload. A suspended tab can miss snapshots. There is no cross-machine coordination, retention policy, shared review queue or durable audit store.
 - Use only approved, sanitized unclassified test content on an approved machine. Keep real logs and local configuration outside the distributable project. A production deployment requires service-owner review of authentication, access controls, retention and audit.

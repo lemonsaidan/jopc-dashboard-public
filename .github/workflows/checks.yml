@@ -28,7 +28,7 @@ jobs:
         run: |
           for file in dist/*.js dist/weather/*.js *.js; do node --check "$file" || exit 1; done
       - name: Test polling and failure handling
-        run: python -m unittest -v test_reader.py
+        run: python -m unittest -v
       - name: Test the queue and priority rules
         run: node --test test_review.js
       - name: Verify completeness and detect a deliberate omission

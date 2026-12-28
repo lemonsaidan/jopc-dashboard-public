@@ -6,6 +6,7 @@ With --config collection starts immediately, even with no open tab.
 Without configuration the only source is the bundled fictional example.
 """
 import argparse
+import room_contract
 from datetime import datetime
 import math
 import re
@@ -48,7 +49,7 @@ def read_config(path):
     """Validate every configured room before enabling external access.
 
     The UI cannot supply a hostname or URL. Keep credentials outside the
-    configuration. Each approved endpoint must return one complete room.
+    configuration. The default expects a complete room. A profile can map pages.
     """
     cfg = json.loads(Path(path).read_text(encoding='utf-8-sig'))
     rooms = cfg.get('rooms')
@@ -71,6 +72,8 @@ def read_config(path):
             raise ValueError('Every room URL must use the configured allowed_host.')
     if type(cfg.get('bearer_auth')) is not bool:
         raise ValueError('Set bearer_auth to true or false explicitly.')
+    if 'profile' in cfg:
+        room_contract.validate(cfg['profile'], rooms)
     validate_budget(cfg)
     return cfg
 
@@ -147,10 +150,16 @@ def read_room(room, token, timeout=8, record_limit=None):
     Replace authentication here only when the approved method is known.
     The request timeout is a socket timeout, not a deadline for a full sweep.
     """
+    document = read_document(room['url'], token, timeout)
+    return normalize_room(room, document, record_limit)
+
+
+def read_document(url, token, timeout):
+    """Perform one bounded HTTPS operation for either response shape."""
     headers = {'Accept': 'application/json'}
     if token:
         headers['Authorization'] = 'Bearer ' + token
-    request = Request(room['url'], headers=headers, method='GET')
+    request = Request(url, headers=headers, method='GET')
     with build_opener(NoRedirect()).open(request, timeout=timeout) as response:
         if response.status != 200 or re.search(r'rel\s*=\s*"?next\b', response.headers.get('Link', ''), re.I):
             raise ValueError('Partial response or next page.')
@@ -161,7 +170,7 @@ def read_room(room, token, timeout=8, record_limit=None):
     # Reject non-finite JSON values before publishing a generation.
     document = json.loads(data)
     json.dumps(document, allow_nan=False)
-    return normalize_room(room, document, record_limit)
+    return document
 
 
 def make_worker(config):
@@ -171,9 +180,18 @@ def make_worker(config):
         raise ValueError('Supply REVIEW_API_TOKEN through the approved local environment.')
 
     def fetch(room):
+        if 'profile' in config:
+            # Bind the same token and timeout for every page. No second
+            # worker or independent request budget is created.
+            def get(url):
+                return read_document(url, token, config.get('timeout_seconds', 8))
+
+            return room_contract.collect(config['profile'], room, get, worker.reserve,
+                                         normalize_room, config.get('record_limit'))
         return read_room(room, token, config.get('timeout_seconds', 8), config.get('record_limit'))
 
-    return Collector(config, fetch)
+    worker = Collector(config, fetch)
+    return worker
 
 
 def snapshot(worker):
@@ -229,11 +247,46 @@ def main():
     parser.add_argument('--config', type=Path, help='Local JSON configuration for authorized HTTPS snapshots')
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--no-browser', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check-once', action='store_true',
+                      help='Read all configured rooms once, print counts only, then exit')
+    mode.add_argument('--validate-page', type=Path,
+                      help='Offline only. Map one saved JSON page for the first configured room')
     args = parser.parse_args()
+    if (args.check_once or args.validate_page) and not args.config:
+        parser.error('Provide --config for this check.')
+    if args.validate_page:
+        # This path never constructs a worker, opens a socket or needs a key.
+        try:
+            cfg = json.loads(args.config.read_text(encoding='utf-8-sig'))
+            room_contract.validate(cfg['profile'], cfg['rooms'])
+            room = cfg['rooms'][0]
+            doc = json.loads(args.validate_page.read_text(encoding='utf-8-sig'))
+            items, cursor = room_contract.translate(cfg['profile'], room, doc)
+            result = normalize_room(room, items, cfg.get('record_limit'))
+        except (ValueError, OSError, KeyError, TypeError, IndexError, AttributeError):
+            parser.error('Page or field mapping invalid. No network request made.')
+        print('Offline page valid. Records:', len(result['messages']), 'More pages:', cursor is not None)
+        return
     try:
         worker = make_worker(read_config(args.config)) if args.config else None
     except (ValueError, OSError, KeyError, AttributeError, TypeError) as exc:
         parser.error(str(exc) if type(exc) is ValueError else 'Check the reader configuration.')
+    if args.check_once:
+        # Do not print secrets, URLs, room IDs, cursors or message content.
+        ok = worker.cycle()
+        view = worker.view()
+        print('Requests:', view['health']['attempts'], 'Rooms completed:', len(view['rooms']))
+        if not ok:
+            print('Failed:', view['health']['error'].split(' in room ')[0])
+            if view['health']['state'] == 'stopped':
+                print('Access denied. Resolve authorization before restarting.')
+            else:
+                print('Minimum retry delay in seconds:', view['health']['next_in'])
+            raise SystemExit(1)
+        print('Records per room in configuration order:', [len(r['messages']) for r in view['rooms']])
+        print('Complete sweep. Check independent source IDs before accepting coverage.')
+        return
     # Bind first. A second launch on the same port cannot spend API quota.
     with ThreadingHTTPServer(('127.0.0.1', args.port), LocalReview) as server:
         server.worker = worker
