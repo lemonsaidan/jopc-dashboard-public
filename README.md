@@ -4,6 +4,10 @@
 
 Use this project to compare multi-room message review with the earlier NWS pilot. All supplied chat records and priority rules are fictional. No account, key or internet access is required to try the message workspace.
 
+## Test the optional room connector
+
+See [the integration guide](CHAT_INTEGRATION.md) for offline field mapping, bounded cursor pagination and a single-sweep connection check. The ChatSurfer contract remains unverified.
+
 ## Open the dashboard
 
 1. Extract the entire ZIP. On Windows, right-click it and choose **Extract All**.
@@ -77,7 +81,7 @@ In **Import files**, select `examples/rooms.json` and `examples/messages.csv` to
 In the extracted project folder, run the following with Python 3.10+ and Node 18+. No package installation or live service is required.
 
 ```powershell
-python -m unittest -v test_reader.py
+python -m unittest -v
 node --test test_review.js
 python verify_pipeline.py
 ```

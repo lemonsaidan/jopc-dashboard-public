@@ -37,15 +37,17 @@ def retry_seconds(value, now):
 def validate_budget(cfg):
     """Require a deliberate local allocation before contacting any room.
 
-    This complete-snapshot adapter spends one GET per room. For a future
-    paged interface, charge each page and auth call before sending it.
+    Default snapshots use one GET per room. The optional paged profile
+    budgets its maximum depth and reserves each continuation separately.
     Each machine needs its own share of any common account allowance.
     """
     for name in ('poll_seconds', 'max_requests_per_minute', 'timeout_seconds', 'record_limit'):
         value = cfg.get(name, 8 if name == 'timeout_seconds' else 1 if name == 'record_limit' else None)
         if type(value) is not int or value < 1:
             raise ValueError(f'Set {name} to a positive integer.')
-    if len(cfg['rooms']) * 60 > cfg['poll_seconds'] * cfg['max_requests_per_minute']:
+    # Reserve enough room for the worst permitted page depth.
+    pages = cfg.get('profile', {}).get('max_pages', 1)
+    if len(cfg['rooms']) * pages * 60 > cfg['poll_seconds'] * cfg['max_requests_per_minute']:
         raise ValueError('The requested sweep rate exceeds the configured request budget.')
 
 

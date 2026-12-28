@@ -1,0 +1,23 @@
+{
+  "allowed_host": "example.invalid",
+  "bearer_auth": false,
+  "poll_seconds": 60,
+  "max_requests_per_minute": 12,
+  "timeout_seconds": 8,
+  "record_limit": 5000,
+  "rooms": [{"room_id":"demo","url":"https://example.invalid/fictional?room=demo"}],
+  "profile": {
+    "items":"result.posts",
+    "room":"result.channel",
+    "next":"result.continuation",
+    "parameter":"cursor",
+    "max_pages":4,
+    "fields":{
+      "message_id":"key",
+      "timestamp":"time",
+      "text":"body",
+      "sender":"author.name",
+      "exercise":"training"
+    }
+  }
+}
